@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALKES NABIHAN — Alat Kesehatan &amp; Produk Rumah Tangga</title>
+  <meta name="description" content="ALKES NABIHAN (SUKURILAH) menyediakan alat kesehatan, perlengkapan klinik, furniture, dan produk rumah tangga higienis. Cintailah Produk Anak Bangsa." />
+  <link rel="icon" type="image/png" href="14891.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0B4628',
+              green: '#145A32',
+              light: '#1E8449',
+              gold: '#D98200',
+              amber: '#E5980A',
+              cream: '#FDF8EE'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .hero-gradient {
+      background: linear-gradient(135deg, #0B4628 0%, #145A32 55%, #196F3D 80%, #9A6700 100%);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #D98200 0%, #E5980A 100%);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-emerald-50/40 text-slate-800 antialiased flex flex-col min-h-screen">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-gradient-to-r from-[#0B4628] via-[#145A32] to-[#D98200] border-b border-amber-400/50 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left group">
+        <div class="h-14 w-14 rounded-full bg-white p-0.5 border-2 border-amber-300 shadow-md flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+          <img src="14891.png" alt="Logo ALKES NABIHAN" class="h-full w-full rounded-full object-contain" />
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-lg text-white tracking-tight drop-shadow-sm">ALKES NABIHAN</div>
+          <div class="text-[11px] font-bold text-amber-200 uppercase tracking-wider">Cintailah Produk Anak Bangsa</div>
+        </div>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-white drop-shadow-sm">
+        <button type="button" onclick="navigateTo('home')" class="hover:text-amber-200 transition">Beranda</button>
+        <button type="button" onclick="navigateTo('catalog')" class="hover:text-amber-200 transition">Katalog Produk</button>
+        <button type="button" onclick="navigateTo('home', 'tentang')" class="hover:text-amber-200 transition">Tentang Kami</button>
+        <button type="button" onclick="navigateTo('home', 'kontak')" class="hover:text-amber-200 transition">Kontak</button>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/15 text-white border border-white/30 hover:bg-white/25 backdrop-blur-sm shadow-sm transition">
+          <i class="fa-solid fa-shield-halved text-amber-200"></i>
+          <span class="hidden sm:inline" id="admin-nav-label">Panel Admin</span>
+        </button>
+        <button type="button" onclick="toggleCart(true)" class="relative inline-flex items-center justify-center w-11 h-11 rounded-lg bg-white text-brand-dark hover:bg-amber-50 transition shadow-sm" aria-label="Keranjang Belanja">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-brand-dark text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center border border-white shadow">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1">
+
+    <!-- ==================== VIEW: HOME ==================== -->
+    <div id="view-home" class="fade-in">
+      <!-- HERO SECTION -->
+      <section class="hero-gradient text-white py-16 sm:py-24 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 20% 20%, #fff 1px, transparent 1px); background-size: 28px 28px;"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center relative">
+          <div class="lg:col-span-7 space-y-6">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-semibold tracking-wide text-amber-200">
+              <i class="fa-solid fa-award"></i> SUKURILAH &bull; Produk Lokal Berkualitas
+            </span>
+            <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight">
+              Menyediakan Produk <span class="text-amber-300">Alat Kesehatan</span>, Furniture dan Lain lain
+            </h1>
+            <p class="text-base sm:text-lg text-emerald-50/90 max-w-2xl leading-relaxed">
+              ALKES NABIHAN menghadirkan perlengkapan medis standar klinik serta produk rumah tangga higienis dengan komitmen penuh mendukung karya anak bangsa.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="button" onclick="navigateTo('catalog')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl gold-gradient text-white font-bold shadow-lg hover:brightness-110 transition">
+                <i class="fa-solid fa-grid-2"></i> Lihat Katalog Produk
+              </button>
+              <button type="button" onclick="navigateTo('home', 'kontak')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 border border-white/30 text-white font-semibold hover:bg-white/20 transition">
+                <i class="fa-brands fa-whatsapp"></i> Hubungi Kami
+              </button>
+            </div>
+          </div>
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="bg-white/95 p-6 rounded-3xl shadow-2xl border-4 border-brand-amber/80 max-w-xs w-full text-center">
+              <img src="14891.png" alt="Logo ALKES NABIHAN" class="w-56 h-56 mx-auto object-contain" />
+              <p class="mt-3 text-xs font-bold uppercase tracking-widest text-brand-dark">Cintailah Produk Anak Bangsa</p>
+              <p class="text-xs text-slate-500 mt-1">Menyediakan Produk Alat Kesehatan, Furniture dan Lain lain</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATISTIK -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-brand-dark">500+</div>
+            <div class="text-xs sm:text-sm text-slate-500 mt-1">Pelanggan &amp; Mitra</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-brand-gold">100%</div>
+            <div class="text-xs sm:text-sm text-slate-500 mt-1">Produk Terkurasi</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-brand-dark">24/7</div>
+            <div class="text-xs sm:text-sm text-slate-500 mt-1">Layanan Pemesanan</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-100 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-brand-gold">Cepat</div>
+            <div class="text-xs sm:text-sm text-slate-500 mt-1">Pengiriman Aman</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TENTANG KAMI & VISI MISI -->
+      <section id="tentang" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="grid lg:grid-cols-2 gap-10 items-start">
+          <div class="space-y-4">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-gold">Profil Perusahaan</span>
+            <h2 class="text-3xl font-extrabold text-brand-dark">Tentang ALKES NABIHAN</h2>
+            <p class="text-slate-600 leading-relaxed">
+              <strong>ALKES NABIHAN (SUKURILAH)</strong> adalah penyedia alat kesehatan dan produk kebutuhan rumah tangga yang mengutamakan kualitas, keamanan, serta harga yang bersahabat. Dengan semangat <em>&ldquo;Cintailah Produk Anak Bangsa&rdquo;</em>, kami berkomitmen mendukung distribusi produk lokal berkualitas untuk keluarga, klinik, apotek, dan instansi.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+              <div class="bg-emerald-50/70 border border-emerald-100 rounded-xl p-4">
+                <div class="font-bold text-brand-dark flex items-center gap-2"><i class="fa-solid fa-stethoscope text-brand-gold"></i> Alat Kesehatan</div>
+                <p class="text-xs text-slate-600 mt-1.5">Tensimeter, termometer, oksimeter, masker medis, kotak P3K, dan perlengkapan klinik.</p>
+              </div>
+              <div class="bg-amber-50/70 border border-amber-100 rounded-xl p-4">
+                <div class="font-bold text-brand-dark flex items-center gap-2"><i class="fa-solid fa-house-chimney-medical text-brand-gold"></i> Rumah Tangga</div>
+                <p class="text-xs text-slate-600 mt-1.5">Cairan higienis, pembersih serbaguna, tisu, sanitizer, dan perlengkapan kebersihan harian.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid gap-4">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+              <h3 class="text-lg font-bold text-brand-dark flex items-center gap-2">
+                <i class="fa-solid fa-eye text-brand-gold"></i> Visi Kami
+              </h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Menjadi mitra penyedia alat kesehatan dan produk rumah tangga lokal nomor satu yang amanah, terjangkau, dan berkontribusi bagi kesehatan masyarakat Indonesia.
+              </p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+              <h3 class="text-lg font-bold text-brand-dark flex items-center gap-2">
+                <i class="fa-solid fa-bullseye text-brand-gold"></i> Misi Kami
+              </h3>
+              <ul class="text-sm text-slate-600 mt-2 space-y-2">
+                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-brand-light mt-1"></i> Menyediakan produk asli, higienis, dan berkualitas tinggi.</li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-brand-light mt-1"></i> Mendukung pertumbuhan produk karya anak bangsa.</li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check text-brand-light mt-1"></i> Memberikan pelayanan cepat, ramah, dan responsif bagi seluruh pelanggan.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KONTAK -->
+      <section id="kontak" class="bg-white border-t border-slate-200 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10">
+          <div class="space-y-5">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-gold">Hubungi Kami</span>
+            <h2 class="text-3xl font-extrabold text-brand-dark">Informasi Kontak &amp; Layanan</h2>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Ada pertanyaan mengenai ketersediaan stok, pemesanan grosir, atau kerja sama instansi? Silakan kirim pesan atau hubungi kontak resmi kami.
+            </p>
+            <div class="space-y-3 text-sm">
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="w-10 h-10 rounded-lg bg-brand-dark text-white flex items-center justify-center"><i class="fa-solid fa-location-dot"></i></div>
+                <div>
+                  <div class="font-semibold text-slate-800">Alamat Operasional</div>
+                  <div class="text-slate-500 text-xs">Citeureup, Kabupaten Bogor, Jawa Barat, Indonesia</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="w-10 h-10 rounded-lg bg-emerald-600 text-white flex items-center justify-center"><i class="fa-brands fa-whatsapp text-lg"></i></div>
+                <div>
+                  <div class="font-semibold text-slate-800">WhatsApp Resmi</div>
+                  <div class="text-slate-500 text-xs">+62 858-1322-9928</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="w-10 h-10 rounded-lg bg-brand-gold text-white flex items-center justify-center"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                  <div class="font-semibold text-slate-800">Email</div>
+                  <div class="text-slate-500 text-xs">admin@alkees-nabihan.com</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" onsubmit="submitContactForm(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4">
+            <h3 class="text-lg font-bold text-brand-dark">Kirim Pesan</h3>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label>
+              <input type="text" id="contact-name" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-brand-dark focus:outline-none bg-white" placeholder="Contoh: Budi Santoso" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">No. WhatsApp / Email</label>
+              <input type="text" id="contact-info" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-brand-dark focus:outline-none bg-white" placeholder="0812xxxxxxxx" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Pesan</label>
+              <textarea id="contact-message" rows="3" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-brand-dark focus:outline-none bg-white" placeholder="Tulis pertanyaan atau kebutuhan produk Anda..."></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-brand-dark text-white font-bold hover:bg-brand-green transition shadow">
+              <i class="fa-solid fa-paper-plane mr-2"></i> Kirim Pesan Sekarang
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW: CATALOG ==================== -->
+    <div id="view-catalog" class="hidden fade-in max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-dark hover:text-brand-gold mb-2 transition">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+          </button>
+          <h1 class="text-3xl font-extrabold text-brand-dark">Katalog Produk</h1>
+          <p class="text-sm text-slate-500">Pilih alat kesehatan &amp; produk rumah tangga berkualitas dari ALKES NABIHAN.</p>
+        </div>
+
+        <div class="relative w-full sm:w-72">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input id="search-input" oninput="renderProducts()" type="text" placeholder="Cari produk..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:ring-2 focus:ring-brand-dark focus:outline-none" />
+        </div>
+      </div>
+
+      <!-- Filter Kategori -->
+      <div class="flex flex-wrap gap-2 mb-6" id="category-filters">
+        <button type="button" data-cat="Semua" onclick="setCategory('Semua')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-brand-dark text-white shadow-sm">Semua</button>
+        <button type="button" data-cat="Alat Kesehatan" onclick="setCategory('Alat Kesehatan')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Alat Kesehatan</button>
+        <button type="button" data-cat="Produk Rumah Tangga" onclick="setCategory('Produk Rumah Tangga')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Produk Rumah Tangga</button>
+        <button type="button" data-cat="Furniture" onclick="setCategory('Furniture')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">Furniture</button>
+      </div>
+
+      <!-- Grid Produk -->
+      <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-dark text-emerald-50 py-8 border-t-4 border-brand-gold mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-3">
+        <img src="14891.png" alt="Logo" class="h-10 w-10 rounded-full bg-white p-0.5" />
+        <div>
+          <div class="font-bold text-white">ALKES NABIHAN — SUKURILAH</div>
+          <div class="text-xs text-amber-200">Cintailah Produk Anak Bangsa</div>
+        </div>
+      </div>
+      <div class="text-xs text-emerald-100/80 text-center sm:text-right">
+        &copy; 2026 ALKES NABIHAN (alkees-nabihan.com). Hosting Firebase &amp; Firestore aktif.
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div id="cart-overlay" class="fixed inset-0 bg-black/50 z-50 hidden" onclick="toggleCart(false)"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-brand-dark text-white">
+      <h3 class="font-bold text-lg flex items-center gap-2"><i class="fa-solid fa-cart-shopping"></i> Keranjang Belanja</h3>
+      <button type="button" onclick="toggleCart(false)" class="w-8 h-8 rounded-lg hover:bg-white/10"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+      <div class="flex items-center justify-between font-bold text-slate-800">
+        <span>Total</span>
+        <span id="cart-total" class="text-brand-dark text-lg">Rp 0</span>
+      </div>
+      <input id="checkout-name" type="text" placeholder="Nama Pemesan" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+      <input id="checkout-phone" type="text" placeholder="No. WhatsApp Pemesan" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+      <button type="button" id="checkout-btn" onclick="checkoutOrder()" class="w-full py-3 rounded-xl gold-gradient text-white font-bold shadow hover:brightness-110 transition disabled:opacity-60">
+        <i class="fa-brands fa-whatsapp mr-2"></i> Checkout &amp; Pesan via WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- ADMIN MODAL -->
+  <div id="admin-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 bg-brand-dark text-white flex items-center justify-between gap-3">
+        <div>
+          <h3 class="font-bold text-lg"><i class="fa-solid fa-shield-halved text-brand-amber mr-2"></i> Panel Admin ALKES NABIHAN</h3>
+          <p id="admin-user-email" class="text-xs text-emerald-200">Belum login</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-logout" onclick="logoutAdmin()" class="hidden px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold">Keluar</button>
+          <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-lg hover:bg-white/10"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+
+      <!-- LOGIN FORM (KHUSUS ADMIN) -->
+      <div id="admin-login-box" class="p-6 sm:p-8 flex-1 flex items-center justify-center">
+        <form onsubmit="loginAdmin(event)" class="w-full max-w-sm space-y-4 bg-slate-50 border border-slate-200 rounded-2xl p-6">
+          <div class="text-center">
+            <div class="font-extrabold text-brand-dark text-lg">Login Admin Firestore</div>
+            <p class="text-xs text-slate-500 mt-1">Khusus admin. Pembeli tidak perlu daftar atau login.</p>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Email Admin</label>
+            <input id="admin-email" type="email" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white" placeholder="nabihannuh@gmail.com" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+            <input id="admin-password" type="password" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white" placeholder="••••••••" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-dark text-white font-bold text-sm hover:bg-brand-green transition">
+            Masuk Panel Admin
+          </button>
+        </form>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div id="admin-dashboard" class="hidden flex-1 flex flex-col min-h-0">
+        <div class="flex border-b border-slate-200 bg-slate-50 text-sm font-semibold">
+          <button type="button" onclick="switchAdminTab('products')" id="tab-products" class="px-5 py-3 border-b-2 border-brand-dark text-brand-dark">Produk &amp; Stok</button>
+          <button type="button" onclick="switchAdminTab('orders')" id="tab-orders" class="px-5 py-3 text-slate-500">Pesanan</button>
+          <button type="button" onclick="switchAdminTab('messages')" id="tab-messages" class="px-5 py-3 text-slate-500">Pesan Masuk</button>
+        </div>
+
+        <div class="p-5 overflow-y-auto flex-1 space-y-5">
+          <!-- TAB PRODUK -->
+          <div id="admin-tab-products">
+            <form onsubmit="saveProductForm(event)" class="grid sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-5">
+              <input type="hidden" id="p-edit-id" />
+              <input id="p-name" required placeholder="Nama Produk" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+              <select id="p-cat" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                <option value="Alat Kesehatan">Alat Kesehatan</option>
+                <option value="Produk Rumah Tangga">Produk Rumah Tangga</option>
+                <option value="Furniture">Furniture</option>
+              </select>
+              <input id="p-price" required type="number" min="0" placeholder="Harga (Rp)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+              <input id="p-stock" required type="number" min="0" placeholder="Stok" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+              <input id="p-image" placeholder="URL Gambar (opsional, misal: 14891.png)" class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+              <input id="p-desc" required placeholder="Deskripsi singkat produk" class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+              <div class="sm:col-span-2 flex flex-wrap gap-2">
+                <button type="submit" id="p-submit-btn" class="flex-1 py-2.5 rounded-lg bg-brand-dark text-white font-semibold text-sm hover:bg-brand-green transition">
+                  <i class="fa-solid fa-plus mr-1"></i> Tambah Produk
+                </button>
+                <button type="button" id="p-cancel-btn" onclick="resetProductForm()" class="hidden px-4 py-2.5 rounded-lg bg-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-300">
+                  Batal Edit
+                </button>
+              </div>
+            </form>
+            <div id="admin-product-list" class="space-y-2"></div>
+          </div>
+
+          <!-- TAB PESANAN -->
+          <div id="admin-tab-orders" class="hidden space-y-3"></div>
+
+          <!-- TAB PESAN -->
+          <div id="admin-tab-messages" class="hidden space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-lg hidden z-[60]"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      runTransaction,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // GANTI dengan konfigurasi project Firebase milikmu di Firebase Console
+    const firebaseConfig = {
+      apiKey: "AIzaSyAVAeinSaQlt9tvKENRk80Z5x8Y_1A6wbw",
+      authDomain: "alkees-nabihan.firebaseapp.com",
+      projectId: "alkees-nabihan",
+      storageBucket: "alkees-nabihan.firebasestorage.app",
+      messagingSenderId: "573512122122",
+      appId: "1:573512122122:web:0af2c25f2c9efcd73c44f3",
+      measurementId: "G-KT3D39DKVR"
+    };
+
+    const ADMIN_WA = "6285813229928";
+
+    const DEFAULT_PRODUCTS = [
+      { name: "Tensimeter Digital Lengan", category: "Alat Kesehatan", price: 285000, stock: 24, imageUrl: "", desc: "Pengukur tekanan darah otomatis layar LCD besar, akurat untuk rumah & klinik." },
+      { name: "Termometer Infrared Non-Kontak", category: "Alat Kesehatan", price: 135000, stock: 40, imageUrl: "", desc: "Pengukuran suhu cepat dalam 1 detik dengan indikator demam." },
+      { name: "Pulse Oximeter Jari", category: "Alat Kesehatan", price: 115000, stock: 35, imageUrl: "", desc: "Cek kadar oksigen darah (SpO2) dan detak jantung praktis & portabel." },
+      { name: "Kotak P3K Lengkap Keluarga", category: "Alat Kesehatan", price: 95000, stock: 30, imageUrl: "", desc: "Berisi perban, kasa steril, antiseptik, plester, dan gunting medis." },
+      { name: "Cairan Disinfektan Serbaguna 1L", category: "Produk Rumah Tangga", price: 45000, stock: 60, imageUrl: "", desc: "Ampuh membersihkan permukaan rumah, gagang pintu, dan ruangan." },
+      { name: "Hand Sanitizer Gel 500ml", category: "Produk Rumah Tangga", price: 38000, stock: 50, imageUrl: "", desc: "Formula lembut di kulit, cepat kering, dengan aroma segar." }
+    ];
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let products = [];
+    let orders = [];
+    let messages = [];
+    let cart = JSON.parse(localStorage.getItem("an_cart")) || [];
+    let activeCategory = "Semua";
+    let currentUser = null;
+    let unsubOrders = null;
+    let unsubMessages = null;
+
+    function formatRupiah(n) {
+      return "Rp " + Number(n || 0).toLocaleString("id-ID");
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add("hidden"), 2600);
+    }
+
+    function saveCart() {
+      localStorage.setItem("an_cart", JSON.stringify(cart));
+    }
+
+    window.navigateTo = function(view, sectionId = null) {
+      document.getElementById("view-home").classList.toggle("hidden", view !== "home");
+      document.getElementById("view-catalog").classList.toggle("hidden", view !== "catalog");
+      if (view === "catalog") {
+        renderProducts();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (sectionId) {
+        setTimeout(() => {
+          const el = document.getElementById(sectionId);
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    };
+
+    window.setCategory = function(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? "cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-brand-dark text-white shadow-sm"
+          : "cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100";
+      });
+      renderProducts();
+    };
+
+    onSnapshot(
+      query(collection(db, "products"), orderBy("name")),
+      (snap) => {
+        if (snap.empty) {
+          products = DEFAULT_PRODUCTS.map((p, i) => ({ id: "default-" + i, ...p }));
+        } else {
+          products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        }
+        renderProducts();
+        if (currentUser) renderAdminProducts();
+      },
+      (err) => {
+        console.error(err);
+        if (!products.length) {
+          products = DEFAULT_PRODUCTS.map((p, i) => ({ id: "default-" + i, ...p }));
+          renderProducts();
+        }
+      }
+    );
+
+    window.renderProducts = function() {
+      const grid = document.getElementById("product-grid");
+      const q = (document.getElementById("search-input")?.value || "").toLowerCase();
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === "Semua" || p.category === activeCategory;
+        const matchQ = (p.name || "").toLowerCase().includes(q) || (p.desc || "").toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-slate-200 text-slate-500">Produk tidak ditemukan.</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(p => {
+        const outOfStock = Number(p.stock || 0) <= 0;
+        const badgeClass = p.category === "Alat Kesehatan"
+          ? "bg-emerald-100 text-brand-dark"
+          : p.category === "Furniture"
+            ? "bg-slate-200 text-slate-800"
+            : "bg-amber-100 text-amber-800";
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+            ${p.imageUrl ? `<img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.name)}" class="h-44 w-full object-cover bg-slate-100" />` : ""}
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeClass}">${escapeHtml(p.category)}</span>
+                <span class="text-xs font-semibold ${outOfStock ? "text-red-600" : "text-slate-500"}">${outOfStock ? "Stok Habis" : "Stok: " + Number(p.stock)}</span>
+              </div>
+              <h3 class="font-bold text-lg text-slate-800">${escapeHtml(p.name)}</h3>
+              <p class="text-sm text-slate-500 mt-1.5 flex-1">${escapeHtml(p.desc)}</p>
+              <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
+                <div class="font-extrabold text-brand-dark text-lg">${formatRupiah(p.price)}</div>
+                <button type="button" ${outOfStock ? "disabled" : ""} onclick="addToCart('${p.id}')" class="px-4 py-2 rounded-lg text-xs font-bold transition ${outOfStock ? "bg-slate-200 text-slate-400 cursor-not-allowed" : "bg-brand-dark text-white hover:bg-brand-green"}">
+                  <i class="fa-solid fa-plus mr-1"></i> ${outOfStock ? "Habis" : "Tambah"}
+                </button>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+    };
+
+    window.addToCart = function(id) {
+      const p = products.find(x => x.id === id);
+      if (!p || Number(p.stock || 0) <= 0) return showToast("Stok produk habis.");
+      const existing = cart.find(x => x.id === id);
+      const nextQty = (existing?.qty || 0) + 1;
+      if (nextQty > Number(p.stock)) return showToast("Melebihi stok tersedia.");
+      if (existing) existing.qty = nextQty;
+      else cart.push({ id: p.id, name: p.name, price: Number(p.price), qty: 1 });
+      saveCart();
+      updateCartUI();
+      showToast("Ditambahkan ke keranjang");
+    };
+
+    window.changeQty = function(id, delta) {
+      const item = cart.find(x => x.id === id);
+      const p = products.find(x => x.id === id);
+      if (!item) return;
+      const nextQty = item.qty + delta;
+      if (p && nextQty > Number(p.stock)) return showToast("Stok tidak mencukupi.");
+      if (nextQty <= 0) cart = cart.filter(x => x.id !== id);
+      else item.qty = nextQty;
+      saveCart();
+      updateCartUI();
+    };
+
+    function updateCartUI() {
+      const badge = document.getElementById("cart-badge");
+      badge.textContent = cart.reduce((s, i) => s + i.qty, 0);
+      const container = document.getElementById("cart-items");
+      if (!cart.length) {
+        container.innerHTML = `<div class="text-center text-slate-400 py-10 text-sm">Keranjang masih kosong.</div>`;
+        document.getElementById("cart-total").textContent = "Rp 0";
+        return;
+      }
+      let total = 0;
+      container.innerHTML = cart.map(i => {
+        total += i.price * i.qty;
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="min-w-0">
+              <div class="font-semibold text-sm text-slate-800 truncate">${escapeHtml(i.name)}</div>
+              <div class="text-xs text-brand-dark font-bold">${formatRupiah(i.price)}</div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="changeQty('${i.id}', -1)" class="w-7 h-7 rounded bg-white border border-slate-300 font-bold">-</button>
+              <span class="text-sm font-bold w-5 text-center">${i.qty}</span>
+              <button type="button" onclick="changeQty('${i.id}', 1)" class="w-7 h-7 rounded bg-white border border-slate-300 font-bold">+</button>
+            </div>
+          </div>`;
+      }).join("");
+      document.getElementById("cart-total").textContent = formatRupiah(total);
+    }
+
+    window.toggleCart = function(open) {
+      document.getElementById("cart-overlay").classList.toggle("hidden", !open);
+      document.getElementById("cart-drawer").classList.toggle("translate-x-full", !open);
+    };
+
+    window.checkoutOrder = async function() {
+      if (!cart.length) return showToast("Keranjang masih kosong!");
+      const name = document.getElementById("checkout-name").value.trim();
+      const phone = document.getElementById("checkout-phone").value.trim();
+      if (!name || !phone) return showToast("Isi nama & nomor WhatsApp dulu.");
+
+      const btn = document.getElementById("checkout-btn");
+      btn.disabled = true;
+
+      try {
+        const snapshotCart = [...cart];
+        let total = 0;
+        const orderCode = "ORD-" + Date.now();
+        const hasOnlyDefaults = snapshotCart.some(it => it.id.startsWith("default-"));
+
+        if (!hasOnlyDefaults) {
+          await runTransaction(db, async (tx) => {
+            const itemDocs = [];
+            for (const item of snapshotCart) {
+              const ref = doc(db, "products", item.id);
+              const snap = await tx.get(ref);
+              if (!snap.exists()) throw new Error("Produk tidak ditemukan: " + item.name);
+              const currentStock = Number(snap.data().stock || 0);
+              if (currentStock < item.qty) throw new Error("Stok kurang untuk: " + item.name);
+              const price = Number(snap.data().price || item.price);
+              total += price * item.qty;
+              itemDocs.push({ ref, nextStock: currentStock - item.qty, name: snap.data().name, price, qty: item.qty });
+            }
+            for (const entry of itemDocs) {
+              tx.update(entry.ref, { stock: entry.nextStock });
+            }
+            const orderRef = doc(collection(db, "orders"));
+            tx.set(orderRef, {
+              orderCode,
+              name,
+              phone,
+              items: itemDocs.map(d => ({ name: d.name, price: d.price, qty: d.qty })),
+              total,
+              status: "Menunggu Konfirmasi",
+              createdAt: serverTimestamp()
+            });
+          });
+        } else {
+          total = snapshotCart.reduce((s, i) => s + i.price * i.qty, 0);
+        }
+
+        const lines = snapshotCart.map(i => `- ${i.name} | ${i.qty} x ${formatRupiah(i.price)} = ${formatRupiah(i.price * i.qty)}`).join("\n");
+        const waRaw = `Halo ALKES NABIHAN, saya *${name}* (${phone}) ingin memesan (${orderCode}):\n\n*Detail Pesanan:*\n${lines}\n\n*Jumlah Total: ${formatRupiah(total)}*\n\nMohon konfirmasi ketersediaan & total ongkir. Terima kasih.`;
+
+        cart = [];
+        saveCart();
+        updateCartUI();
+        toggleCart(false);
+        showToast("Membuka WhatsApp untuk pesanan...");
+        window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(waRaw)}`, "_blank");
+      } catch (err) {
+        showToast(err.message || "Gagal memproses pesanan.");
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    window.submitContactForm = async function(e) {
+      e.preventDefault();
+      try {
+        await addDoc(collection(db, "messages"), {
+          name: document.getElementById("contact-name").value.trim(),
+          info: document.getElementById("contact-info").value.trim(),
+          msg: document.getElementById("contact-message").value.trim(),
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        showToast("Pesan berhasil dikirim! Terima kasih.");
+      } catch (err) {
+        console.error(err);
+        showToast("Gagal mengirim pesan.");
+      }
+    };
+
+    window.openAdminModal = function() {
+      const modal = document.getElementById("admin-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      syncAdminView();
+    };
+
+    window.closeAdminModal = function() {
+      const modal = document.getElementById("admin-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.loginAdmin = async function(e) {
+      e.preventDefault();
+      const email = document.getElementById("admin-email").value.trim();
+      const pass = document.getElementById("admin-password").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        showToast("Berhasil login admin.");
+      } catch (err) {
+        showToast("Login gagal: periksa email/password admin.");
+      }
+    };
+
+    window.logoutAdmin = async function() {
+      await signOut(auth);
+      showToast("Anda telah keluar.");
+    };
+
+    function syncAdminView() {
+      const loggedIn = Boolean(currentUser);
+      document.getElementById("admin-login-box").classList.toggle("hidden", loggedIn);
+      document.getElementById("admin-dashboard").classList.toggle("hidden", !loggedIn);
+      document.getElementById("btn-logout").classList.toggle("hidden", !loggedIn);
+      document.getElementById("admin-user-email").textContent = loggedIn ? currentUser.email : "Belum login";
+      document.getElementById("admin-nav-label").textContent = loggedIn ? "Admin Aktif" : "Panel Admin";
+      if (loggedIn) {
+        renderAdminProducts();
+        renderAdminOrders();
+        renderAdminMessages();
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+      if (unsubMessages) { unsubMessages(); unsubMessages = null; }
+
+      if (user) {
+        unsubOrders = onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
+          orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderAdminOrders();
+        });
+        unsubMessages = onSnapshot(query(collection(db, "messages"), orderBy("createdAt", "desc")), (snap) => {
+          messages = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderAdminMessages();
+        });
+      }
+      syncAdminView();
+    });
+
+    window.switchAdminTab = function(tab) {
+      ["products", "orders", "messages"].forEach(t => {
+        document.getElementById("admin-tab-" + t).classList.toggle("hidden", t !== tab);
+        document.getElementById("tab-" + t).className = t === tab
+          ? "px-5 py-3 border-b-2 border-brand-dark text-brand-dark"
+          : "px-5 py-3 text-slate-500";
+      });
+    };
+
+    window.resetProductForm = function() {
+      document.getElementById("p-edit-id").value = "";
+      document.getElementById("p-name").value = "";
+      document.getElementById("p-cat").value = "Alat Kesehatan";
+      document.getElementById("p-price").value = "";
+      document.getElementById("p-stock").value = "";
+      document.getElementById("p-image").value = "";
+      document.getElementById("p-desc").value = "";
+      document.getElementById("p-submit-btn").innerHTML = `<i class="fa-solid fa-plus mr-1"></i> Tambah Produk`;
+      document.getElementById("p-cancel-btn").classList.add("hidden");
+    };
+
+    window.editProductForm = function(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("p-edit-id").value = p.id;
+      document.getElementById("p-name").value = p.name || "";
+      document.getElementById("p-cat").value = p.category || "Alat Kesehatan";
+      document.getElementById("p-price").value = Number(p.price || 0);
+      document.getElementById("p-stock").value = Number(p.stock || 0);
+      document.getElementById("p-image").value = p.imageUrl || "";
+      document.getElementById("p-desc").value = p.desc || "";
+      document.getElementById("p-submit-btn").innerHTML = `<i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Perubahan`;
+      document.getElementById("p-cancel-btn").classList.remove("hidden");
+    };
+
+    window.saveProductForm = async function(e) {
+      e.preventDefault();
+      if (!currentUser) return showToast("Harus login admin.");
+      const editId = document.getElementById("p-edit-id").value;
+      const payload = {
+        name: document.getElementById("p-name").value.trim(),
+        category: document.getElementById("p-cat").value,
+        price: Number(document.getElementById("p-price").value),
+        stock: Number(document.getElementById("p-stock").value),
+        imageUrl: document.getElementById("p-image").value.trim(),
+        desc: document.getElementById("p-desc").value.trim()
+      };
+      try {
+        if (editId && !editId.startsWith("default-")) {
+          await updateDoc(doc(db, "products", editId), payload);
+          showToast("Produk diperbarui.");
+        } else {
+          await addDoc(collection(db, "products"), { ...payload, createdAt: serverTimestamp() });
+          showToast("Produk ditambahkan ke Firestore.");
+        }
+        resetProductForm();
+      } catch (err) {
+        console.error(err);
+        showToast("Gagal menyimpan produk.");
+      }
+    };
+
+    window.adjustStock = async function(id, delta) {
+      const p = products.find(x => x.id === id);
+      if (!p || id.startsWith("default-")) return showToast("Simpan produk ke Firestore dulu.");
+      const nextStock = Math.max(0, Number(p.stock || 0) + delta);
+      await updateDoc(doc(db, "products", id), { stock: nextStock });
+      showToast(`Stok ${p.name}: ${nextStock}`);
+    };
+
+    window.deleteProduct = async function(id) {
+      if (id.startsWith("default-")) return showToast("Produk bawaan belum ada di Firestore.");
+      await deleteDoc(doc(db, "products", id));
+      showToast("Produk dihapus.");
+    };
+
+    window.updateOrderStatus = async function(id, status) {
+      await updateDoc(doc(db, "orders", id), { status });
+      showToast("Status pesanan diperbarui.");
+    };
+
+    window.deleteOrder = async function(id) {
+      await deleteDoc(doc(db, "orders", id));
+      showToast("Pesanan dihapus.");
+    };
+
+    window.deleteMessage = async function(id) {
+      await deleteDoc(doc(db, "messages", id));
+      showToast("Pesan dihapus.");
+    };
+
+    function renderAdminProducts() {
+      const hasSeeded = products.some(p => !p.id.startsWith("default-"));
+      const seedBanner = !hasSeeded
+        ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-3 mb-3 text-xs">
+             <span>Katalog masih memakai data awal lokal. Salin ke Firestore agar sinkron semua perangkat:</span>
+             <button type="button" id="seed-btn" class="px-3 py-1.5 rounded-lg bg-brand-dark text-white font-bold shrink-0">Seed Produk</button>
+           </div>`
+        : "";
+
+      const listHtml = products.map(p => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 rounded-lg border border-slate-200 bg-white">
+          <div>
+            <div class="font-semibold text-sm">${escapeHtml(p.name)} <span class="text-xs text-slate-400">(${escapeHtml(p.category)})</span></div>
+            <div class="text-xs text-brand-dark font-bold">${formatRupiah(p.price)} • Stok ${Number(p.stock || 0)}</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="adjustStock('${p.id}', -1)" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-bold">-1</button>
+            <button type="button" onclick="adjustStock('${p.id}', 1)" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-bold">+1</button>
+            <button type="button" onclick="editProductForm('${p.id}')" class="px-2.5 py-1 rounded bg-amber-50 text-amber-800 hover:bg-amber-100 text-xs font-bold">Edit</button>
+            <button type="button" onclick="deleteProduct('${p.id}')" class="px-2.5 py-1 rounded bg-red-50 text-red-600 hover:bg-red-100 text-xs font-bold">Hapus</button>
+          </div>
+        </div>`).join("");
+
+      document.getElementById("admin-product-list").innerHTML = seedBanner + listHtml;
+
+      const seedBtn = document.getElementById("seed-btn");
+      if (seedBtn) {
+        seedBtn.onclick = async () => {
+          for (const item of DEFAULT_PRODUCTS) {
+            await addDoc(collection(db, "products"), { ...item, createdAt: serverTimestamp() });
+          }
+          showToast("Produk awal berhasil di-seed ke Firestore.");
+        };
+      }
+    }
+
+    function renderAdminOrders() {
+      const el = document.getElementById("admin-tab-orders");
+      if (!orders.length) {
+        el.innerHTML = `<div class="text-sm text-slate-400 text-center py-8">Belum ada pesanan masuk.</div>`;
+        return;
+      }
+      const statuses = ["Menunggu Konfirmasi", "Dikemas", "Dikirim", "Selesai", "Dibatalkan"];
+      el.innerHTML = orders.map(o => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 text-sm space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <strong>${escapeHtml(o.orderCode || o.id)}</strong> • ${escapeHtml(o.name)} (${escapeHtml(o.phone)})
+            </div>
+            <div class="flex items-center gap-2">
+              <select onchange="updateOrderStatus('${o.id}', this.value)" class="px-2.5 py-1 rounded border border-slate-300 bg-white text-xs font-semibold">
+                ${statuses.map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
+              </select>
+              <button type="button" onclick="deleteOrder('${o.id}')" class="px-2.5 py-1 rounded bg-red-50 text-red-600 text-xs font-bold">Hapus</button>
+            </div>
+          </div>
+          <div class="text-xs text-slate-600">
+            ${(o.items || []).map(it => `${escapeHtml(it.name)} (${it.qty}x)`).join(", ")}
+          </div>
+          <div class="font-bold text-brand-dark">${formatRupiah(o.total)}</div>
+        </div>`).join("");
+    }
+
+    function renderAdminMessages() {
+      const el = document.getElementById("admin-tab-messages");
+      if (!messages.length) {
+        el.innerHTML = `<div class="text-sm text-slate-400 text-center py-8">Belum ada pesan masuk.</div>`;
+        return;
+      }
+      el.innerHTML = messages.map(m => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 text-sm flex items-start justify-between gap-3">
+          <div>
+            <strong>${escapeHtml(m.name)}</strong> <span class="text-xs text-slate-500">(${escapeHtml(m.info)})</span>
+            <p class="text-slate-700 mt-1">${escapeHtml(m.msg)}</p>
+          </div>
+          <button type="button" onclick="deleteMessage('${m.id}')" class="px-2.5 py-1 rounded bg-red-50 text-red-600 text-xs font-bold shrink-0">Hapus</button>
+        </div>`).join("");
+    }
+
+    updateCartUI();
+    renderProducts();
+  </script>
+</body>
+</html>

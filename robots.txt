@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alkees-nabihan.com/sitemap.xml
