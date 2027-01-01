@@ -374,7 +374,33 @@
               </select>
               <input id="p-price" required type="number" min="0" placeholder="Harga (Rp)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
               <input id="p-stock" required type="number" min="0" placeholder="Stok" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
-              <input id="p-image" placeholder="URL Gambar (opsional, misal: 14891.png)" class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+              <div class="sm:col-span-2 bg-white p-3 rounded-xl border border-slate-200 space-y-2.5">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                  <div class="flex-1 space-y-1">
+                    <label for="p-image-file" class="block text-xs font-semibold text-slate-700">Upload Foto Produk dari HP/Galeri (Firebase Storage)</label>
+                    <input id="p-image-file" type="file" accept="image/*" onchange="previewSelectedImage(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100" />
+                  </div>
+                  <div id="p-image-preview-wrap" class="w-16 h-16 rounded-lg border border-slate-200 bg-slate-100 overflow-hidden flex items-center justify-center shrink-0">
+                    <img id="p-image-preview" src="" alt="Preview" class="w-full h-full object-cover hidden" />
+                    <i id="p-image-placeholder" class="fa-regular fa-image text-slate-400 text-lg"></i>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <input id="p-image" oninput="syncImageUrlPreview()" placeholder="Atau isi URL / nama file gambar (opsional, misal: 14891.png)" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+                  <button type="button" onclick="clearProductImageField()" class="px-3 py-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 border border-red-200 text-xs font-bold shrink-0" title="Kosongkan gambar">
+                    <i class="fa-solid fa-trash-can mr-1"></i> Hapus Gambar
+                  </button>
+                </div>
+                <div id="p-upload-progress-wrap" class="hidden space-y-1">
+                  <div class="flex justify-between text-[11px] text-slate-600">
+                    <span id="p-upload-status">Mengupload gambar...</span>
+                    <span id="p-upload-percent">0%</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="p-upload-bar" class="h-full bg-emerald-600 transition-all duration-150" style="width:0%"></div>
+                  </div>
+                </div>
+              </div>
               <input id="p-desc" required placeholder="Deskripsi singkat produk" class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
               <div class="sm:col-span-2 flex flex-wrap gap-2">
                 <button type="submit" id="p-submit-btn" class="flex-1 py-2.5 rounded-lg bg-brand-dark text-white font-semibold text-sm hover:bg-brand-green transition">
@@ -393,6 +419,35 @@
 
           <!-- TAB PESAN -->
           <div id="admin-tab-messages" class="hidden space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- DELETE PRODUCT CONFIRM MODAL -->
+  <div id="delete-confirm-modal" class="fixed inset-0 bg-black/70 z-[60] hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden border border-slate-200">
+      <div class="p-4 bg-red-600 text-white flex items-center justify-between">
+        <h4 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation"></i> Hapus Produk Permanen</h4>
+        <button type="button" onclick="closeDeleteModal()" class="w-7 h-7 rounded-lg hover:bg-white/20"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-sm text-slate-600">Apakah Anda yakin ingin menghapus barang ini beserta seluruh datanya (judul, deskripsi, harga, stok, dan gambar di Storage)?</p>
+        <div id="delete-product-summary" class="flex gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <img id="del-img" src="" alt="" class="w-16 h-16 rounded-lg object-cover bg-slate-200 shrink-0 hidden" />
+          <div id="del-img-fallback" class="w-16 h-16 rounded-lg bg-slate-200 text-slate-400 flex items-center justify-center shrink-0"><i class="fa-regular fa-image text-lg"></i></div>
+          <div class="min-w-0 flex-1">
+            <div id="del-name" class="font-bold text-sm text-slate-800 truncate"></div>
+            <div id="del-meta" class="text-xs text-brand-dark font-semibold mt-0.5"></div>
+            <div id="del-desc" class="text-xs text-slate-500 mt-1 line-clamp-2"></div>
+          </div>
+        </div>
+        <div class="flex gap-2 justify-end pt-1">
+          <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold text-sm hover:bg-slate-200">Batal</button>
+          <button type="button" id="confirm-delete-btn" onclick="confirmDeleteProduct()" class="px-4 py-2 rounded-lg bg-red-600 text-white font-bold text-sm hover:bg-red-700">
+            <i class="fa-solid fa-trash-can mr-1"></i> Hapus Permanen
+          </button>
         </div>
       </div>
     </div>
@@ -422,6 +477,7 @@
       runTransaction,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getStorage, ref, uploadBytesResumable, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
     // GANTI dengan konfigurasi project Firebase milikmu di Firebase Console
     const firebaseConfig = {
@@ -448,6 +504,7 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+    const storage = getStorage(app);
 
     let products = [];
     let orders = [];
@@ -777,20 +834,88 @@
       });
     };
 
+    function setImagePreview(src) {
+      const img = document.getElementById("p-image-preview");
+      const icon = document.getElementById("p-image-placeholder");
+      if (!img || !icon) return;
+      if (src) {
+        img.src = src;
+        img.classList.remove("hidden");
+        icon.classList.add("hidden");
+      } else {
+        img.removeAttribute("src");
+        img.classList.add("hidden");
+        icon.classList.remove("hidden");
+      }
+    }
+
+    window.previewSelectedImage = function(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) {
+        syncImageUrlPreview();
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => setImagePreview(reader.result);
+      reader.readAsDataURL(file);
+    };
+
+    window.syncImageUrlPreview = function() {
+      const fileInput = document.getElementById("p-image-file");
+      if (fileInput && fileInput.files && fileInput.files.length > 0) return;
+      const val = document.getElementById("p-image").value.trim();
+      setImagePreview(val);
+    };
+
+    function setUploadProgress(visible, percent = 0, status = "Mengupload gambar...") {
+      const wrap = document.getElementById("p-upload-progress-wrap");
+      const bar = document.getElementById("p-upload-bar");
+      const pct = document.getElementById("p-upload-percent");
+      const st = document.getElementById("p-upload-status");
+      if (!wrap) return;
+      wrap.classList.toggle("hidden", !visible);
+      if (bar) bar.style.width = `${percent}%`;
+      if (pct) pct.textContent = `${percent}%`;
+      if (st) st.textContent = status;
+    }
+
+    async function uploadProductImageToStorage(file) {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const storageRef = ref(storage, `products/${Date.now()}_${safeName}`);
+      return await new Promise((resolve, reject) => {
+        const task = uploadBytesResumable(storageRef, file);
+        task.on(
+          "state_changed",
+          (snap) => {
+            const pct = Math.round((snap.bytesTransferred / snap.totalBytes) * 100);
+            setUploadProgress(true, pct, "Mengupload ke Firebase Storage...");
+          },
+          (err) => reject(err),
+          async () => {
+            const url = await getDownloadURL(task.snapshot.ref);
+            resolve(url);
+          }
+        );
+      });
+    }
+
     window.resetProductForm = function() {
       document.getElementById("p-edit-id").value = "";
       document.getElementById("p-name").value = "";
-      document.getElementById("p-cat").value = "Alat Kesehatan";
       document.getElementById("p-price").value = "";
       document.getElementById("p-stock").value = "";
       document.getElementById("p-image").value = "";
+      const fileInput = document.getElementById("p-image-file");
+      if (fileInput) fileInput.value = "";
+      setImagePreview("");
+      setUploadProgress(false, 0);
       document.getElementById("p-desc").value = "";
       document.getElementById("p-submit-btn").innerHTML = `<i class="fa-solid fa-plus mr-1"></i> Tambah Produk`;
       document.getElementById("p-cancel-btn").classList.add("hidden");
     };
 
-    window.editProductForm = function(id) {
-      const p = products.find(x => x.id === id);
+    window.editProduct = function(id) {
+      const p = products.find((x) => x.id === id);
       if (!p) return;
       document.getElementById("p-edit-id").value = p.id;
       document.getElementById("p-name").value = p.name || "";
@@ -798,6 +923,10 @@
       document.getElementById("p-price").value = Number(p.price || 0);
       document.getElementById("p-stock").value = Number(p.stock || 0);
       document.getElementById("p-image").value = p.imageUrl || "";
+      const fileInput = document.getElementById("p-image-file");
+      if (fileInput) fileInput.value = "";
+      setImagePreview(p.imageUrl || "");
+      setUploadProgress(false, 0);
       document.getElementById("p-desc").value = p.desc || "";
       document.getElementById("p-submit-btn").innerHTML = `<i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Perubahan`;
       document.getElementById("p-cancel-btn").classList.remove("hidden");
@@ -806,16 +935,34 @@
     window.saveProductForm = async function(e) {
       e.preventDefault();
       if (!currentUser) return showToast("Harus login admin.");
+      const submitBtn = document.getElementById("p-submit-btn");
+      const fileInput = document.getElementById("p-image-file");
+      const file = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+
+      let imageUrl = document.getElementById("p-image").value.trim();
       const editId = document.getElementById("p-edit-id").value;
-      const payload = {
-        name: document.getElementById("p-name").value.trim(),
-        category: document.getElementById("p-cat").value,
-        price: Number(document.getElementById("p-price").value),
-        stock: Number(document.getElementById("p-stock").value),
-        imageUrl: document.getElementById("p-image").value.trim(),
-        desc: document.getElementById("p-desc").value.trim()
-      };
+
+      if (submitBtn) submitBtn.disabled = true;
       try {
+        if (file) {
+          if (file.size > 5 * 1024 * 1024) {
+            showToast("Ukuran gambar maksimal 5MB.");
+            return;
+          }
+          imageUrl = await uploadProductImageToStorage(file);
+          document.getElementById("p-image").value = imageUrl;
+          setImagePreview(imageUrl);
+        }
+
+        const payload = {
+          name: document.getElementById("p-name").value.trim(),
+          category: document.getElementById("p-cat").value,
+          price: Number(document.getElementById("p-price").value),
+          stock: Number(document.getElementById("p-stock").value),
+          imageUrl,
+          desc: document.getElementById("p-desc").value.trim()
+        };
+
         if (editId && !editId.startsWith("default-")) {
           await updateDoc(doc(db, "products", editId), payload);
           showToast("Produk diperbarui.");
@@ -826,7 +973,10 @@
         resetProductForm();
       } catch (err) {
         console.error(err);
-        showToast("Gagal menyimpan produk.");
+        showToast("Gagal menyimpan produk / upload gambar.");
+      } finally {
+        setUploadProgress(false, 0);
+        if (submitBtn) submitBtn.disabled = false;
       }
     };
 
@@ -838,10 +988,77 @@
       showToast(`Stok ${p.name}: ${nextStock}`);
     };
 
-    window.deleteProduct = async function(id) {
+    window.clearProductImageField = function() {
+      const fileInput = document.getElementById("p-image-file");
+      if (fileInput) fileInput.value = "";
+      document.getElementById("p-image").value = "";
+      setImagePreview("");
+      showToast("Gambar dikosongkan. Klik Simpan Perubahan untuk menerapkan.");
+    };
+
+    let pendingDeleteId = null;
+
+    window.deleteProduct = function(id) {
       if (id.startsWith("default-")) return showToast("Produk bawaan belum ada di Firestore.");
-      await deleteDoc(doc(db, "products", id));
-      showToast("Produk dihapus.");
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      pendingDeleteId = id;
+
+      document.getElementById("del-name").textContent = p.name || "-";
+      document.getElementById("del-meta").textContent = `${p.category || "-"} • ${formatRupiah(p.price)} • Stok ${Number(p.stock || 0)}`;
+      document.getElementById("del-desc").textContent = p.desc || "";
+
+      const img = document.getElementById("del-img");
+      const fb = document.getElementById("del-img-fallback");
+      if (p.imageUrl) {
+        img.src = p.imageUrl;
+        img.classList.remove("hidden");
+        fb.classList.add("hidden");
+      } else {
+        img.removeAttribute("src");
+        img.classList.add("hidden");
+        fb.classList.remove("hidden");
+      }
+
+      const modal = document.getElementById("delete-confirm-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    window.closeDeleteModal = function() {
+      pendingDeleteId = null;
+      const modal = document.getElementById("delete-confirm-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.confirmDeleteProduct = async function() {
+      if (!pendingDeleteId) return;
+      const id = pendingDeleteId;
+      const p = products.find(x => x.id === id);
+      const btn = document.getElementById("confirm-delete-btn");
+      if (btn) btn.disabled = true;
+
+      try {
+        // Hapus file gambar dari Firebase Storage jika berasal dari bucket firebasestorage
+        if (p && p.imageUrl && p.imageUrl.includes("firebasestorage.googleapis.com")) {
+          try {
+            const imgRef = ref(storage, p.imageUrl);
+            await deleteObject(imgRef);
+          } catch (storageErr) {
+            console.warn("Gambar tidak ditemukan/gagal dihapus dari Storage:", storageErr);
+          }
+        }
+        await deleteDoc(doc(db, "products", id));
+        showToast("Produk & seluruh datanya berhasil dihapus.");
+        closeDeleteModal();
+        if (document.getElementById("p-edit-id").value === id) resetProductForm();
+      } catch (err) {
+        console.error(err);
+        showToast("Gagal menghapus produk.");
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     };
 
     window.updateOrderStatus = async function(id, status) {
