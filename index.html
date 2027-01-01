@@ -361,15 +361,30 @@
           <div id="admin-tab-products">
             <form onsubmit="saveProductForm(event)" class="grid sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-5">
               <input type="hidden" id="p-edit-id" />
-              <input id="p-name" required placeholder="Nama Produk" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
-              <select id="p-cat" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
-                <option value="Alat Kesehatan">Alat Kesehatan</option>
-                <option value="Furniture">Furniture</option>
-              </select>
-              <input id="p-price" required type="number" min="0" placeholder="Harga (Rp)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+              <div class="space-y-1">
+                <label for="p-name" class="block text-[11px] font-medium text-slate-400">Nama / Judul Produk</label>
+                <input id="p-name" required placeholder="Contoh: Etalase Warmer" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+              </div>
+              <div class="space-y-1">
+                <label for="p-cat" class="block text-[11px] font-medium text-slate-400">Kategori</label>
+                <select id="p-cat" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
+                  <option value="Alat Kesehatan">Alat Kesehatan</option>
+                  <option value="Furniture">Furniture</option>
+                </select>
+              </div>
+              <div class="space-y-1">
+                <label for="p-price" class="block text-[11px] font-medium text-slate-400">Harga (Rp)</label>
+                <input id="p-price" required type="number" min="0" placeholder="Contoh: 1850000" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+              </div>
               <div class="grid grid-cols-2 gap-2">
-                <input id="p-stock" required type="number" min="0" placeholder="Stok" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
-                <input id="p-sold" type="number" min="0" placeholder="Terjual (opsional)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+                <div class="space-y-1">
+                  <label for="p-stock" class="block text-[11px] font-medium text-slate-400">Stok Tersedia</label>
+                  <input id="p-stock" required type="number" min="0" placeholder="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+                </div>
+                <div class="space-y-1">
+                  <label for="p-sold" class="block text-[11px] font-medium text-slate-400">Terjual (opsional)</label>
+                  <input id="p-sold" type="number" min="0" placeholder="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+                </div>
               </div>
               <div class="sm:col-span-2 bg-white p-3.5 rounded-xl border border-slate-200 space-y-3">
                 <div class="flex items-center justify-between gap-2">
@@ -403,7 +418,10 @@
                 <div id="p-images-grid" class="grid grid-cols-5 gap-2"></div>
                 <p id="p-images-hint" class="text-[11px] text-slate-400">Belum ada gambar. Gambar pertama otomatis menjadi <strong>Gambar Utama</strong> (bisa diubah kapan saja).</p>
               </div>
-              <input id="p-desc" required placeholder="Deskripsi singkat produk" class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+              <div class="sm:col-span-2 space-y-1">
+                <label for="p-desc" class="block text-[11px] font-medium text-slate-400">Deskripsi Produk</label>
+                <input id="p-desc" required placeholder="Deskripsi singkat produk" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+              </div>
               <div class="sm:col-span-2 flex flex-wrap gap-2">
                 <button type="submit" id="p-submit-btn" class="flex-1 py-2.5 rounded-lg bg-brand-dark text-white font-semibold text-sm hover:bg-brand-green transition">
                   <i class="fa-solid fa-plus mr-1"></i> Tambah Produk
