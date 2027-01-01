@@ -368,23 +368,35 @@
               </select>
               <input id="p-price" required type="number" min="0" placeholder="Harga (Rp)" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
               <input id="p-stock" required type="number" min="0" placeholder="Stok" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
-              <div class="sm:col-span-2 bg-white p-3 rounded-xl border border-slate-200 space-y-2.5">
-                <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-                  <div class="flex-1 space-y-1">
-                    <label for="p-image-file" class="block text-xs font-semibold text-slate-700">Upload Foto Produk dari HP/Galeri (Firebase Storage)</label>
-                    <input id="p-image-file" type="file" accept="image/*" onchange="previewSelectedImage(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100" />
-                  </div>
-                  <div id="p-image-preview-wrap" class="w-16 h-16 rounded-lg border border-slate-200 bg-slate-100 overflow-hidden flex items-center justify-center shrink-0">
-                    <img id="p-image-preview" src="" alt="Preview" class="w-full h-full object-cover hidden" />
-                    <i id="p-image-placeholder" class="fa-regular fa-image text-slate-400 text-lg"></i>
-                  </div>
+              <div class="sm:col-span-2 bg-white p-3.5 rounded-xl border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="block text-xs font-bold text-slate-700">Foto Produk &amp; Sub Gambar <span class="font-normal text-slate-500">(maks. 10 gambar termasuk gambar utama)</span></label>
+                  <span id="p-image-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">0/10</span>
                 </div>
+
+                <!-- Upload file dari HP/Galeri (bisa pilih banyak sekaligus) -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <input id="p-image-file" type="file" accept="image/*" multiple onchange="handleProductImagesSelected(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100" />
+                </div>
+
+                <!-- Tambah via URL / nama file lokal -->
                 <div class="flex gap-2">
-                  <input id="p-image" oninput="syncImageUrlPreview()" placeholder="Atau isi URL / nama file gambar (opsional, misal: 14891.png)" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
-                  <button type="button" onclick="clearProductImageField()" class="px-3 py-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 border border-red-200 text-xs font-bold shrink-0" title="Kosongkan gambar">
-                    <i class="fa-solid fa-trash-can mr-1"></i> Hapus Gambar
+                  <input id="p-image-url-input" placeholder="Atau tempel URL / nama file (misal: 14891.png)" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+                  <button type="button" onclick="addProductImageUrl()" class="px-3 py-2 rounded-lg bg-slate-800 text-white hover:bg-slate-700 text-xs font-bold shrink-0">
+                    <i class="fa-solid fa-plus mr-1"></i> Tambah URL
+                  </button>
+                  <button type="button" onclick="clearAllProductImages()" class="px-3 py-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 border border-red-200 text-xs font-bold shrink-0" title="Kosongkan semua gambar">
+                    <i class="fa-solid fa-trash-can"></i>
                   </button>
                 </div>
+
+                <!-- Hidden fallback for backward compatibility -->
+                <input type="hidden" id="p-image" />
+
+                <!-- Grid Preview Gambar (klik bintang / jadikan utama, atau X untuk hapus) -->
+                <div id="p-images-grid" class="grid grid-cols-5 sm:grid-cols-5 gap-2"></div>
+                <p id="p-images-hint" class="text-[11px] text-slate-400">Belum ada gambar. Gambar pertama otomatis menjadi <strong>Gambar Utama</strong> (bisa diubah kapan saja).</p>
+
                 <div id="p-upload-progress-wrap" class="hidden space-y-1">
                   <div class="flex justify-between text-[11px] text-slate-600">
                     <span id="p-upload-status">Mengupload gambar...</span>
@@ -599,7 +611,24 @@
           : "bg-amber-100 text-amber-800";
         return `
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
-            ${p.imageUrl ? `<img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.name)}" class="h-44 w-full object-cover bg-slate-100" />` : ""}
+            ${(() => {
+              const gallery = getProductGallery(p);
+              if (!gallery.length) return "";
+              const mainSrc = gallery[0];
+              const thumbs = gallery.length > 1
+                ? `<div class="flex gap-1.5 p-2 bg-slate-50 border-t border-slate-100 overflow-x-auto">
+                    ${gallery.map((src, idx) => `
+                      <button type="button" onclick="selectCardImage('${p.id}', ${idx}, this)" class="w-11 h-11 rounded-md overflow-hidden border-2 shrink-0 transition ${idx === 0 ? "border-brand-dark ring-1 ring-brand-dark/30" : "border-transparent opacity-75 hover:opacity-100"}" aria-label="Gambar ${idx + 1}">
+                        <img src="${escapeHtml(src)}" alt="${escapeHtml(p.name)} ${idx + 1}" class="w-full h-full object-cover" />
+                      </button>
+                    `).join("")}
+                  </div>`
+                : "";
+              return `<div class="bg-slate-100">
+                <img id="card-main-img-${p.id}" src="${escapeHtml(mainSrc)}" alt="${escapeHtml(p.name)}" class="h-48 w-full object-cover bg-slate-100 transition-opacity duration-200" />
+                ${thumbs}
+              </div>`;
+            })()}
             <div class="p-5 flex-1 flex flex-col">
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeClass}">${escapeHtml(p.category)}</span>
@@ -826,37 +855,137 @@
       });
     };
 
-    function setImagePreview(src) {
-      const img = document.getElementById("p-image-preview");
-      const icon = document.getElementById("p-image-placeholder");
-      if (!img || !icon) return;
-      if (src) {
-        img.src = src;
-        img.classList.remove("hidden");
-        icon.classList.add("hidden");
-      } else {
-        img.removeAttribute("src");
-        img.classList.add("hidden");
-        icon.classList.remove("hidden");
+    const MAX_PRODUCT_IMAGES = 10;
+    // Array of { type: "url"|"file", src: string, file?: File }
+    let formImages = [];
+
+    function getProductGallery(p) {
+      const list = [];
+      if (Array.isArray(p.images) && p.images.length) {
+        for (const u of p.images) {
+          if (typeof u === "string" && u.trim() && !list.includes(u.trim())) {
+            list.push(u.trim());
+          }
+        }
       }
+      if (p.imageUrl && typeof p.imageUrl === "string" && p.imageUrl.trim() && !list.includes(p.imageUrl.trim())) {
+        list.unshift(p.imageUrl.trim());
+      }
+      return list.slice(0, MAX_PRODUCT_IMAGES);
     }
 
-    window.previewSelectedImage = function(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) {
-        syncImageUrlPreview();
-        return;
+    window.selectCardImage = function(productId, idx, btnEl) {
+      const p = products.find(x => x.id === productId);
+      if (!p) return;
+      const gallery = getProductGallery(p);
+      const nextSrc = gallery[idx];
+      if (!nextSrc) return;
+      const mainImg = document.getElementById(`card-main-img-${productId}`);
+      if (mainImg) {
+        mainImg.src = nextSrc;
       }
-      const reader = new FileReader();
-      reader.onload = () => setImagePreview(reader.result);
-      reader.readAsDataURL(file);
+      if (btnEl && btnEl.parentElement) {
+        Array.from(btnEl.parentElement.querySelectorAll("button")).forEach((b, i) => {
+          b.className = i === idx
+            ? "w-11 h-11 rounded-md overflow-hidden border-2 shrink-0 transition border-brand-dark ring-1 ring-brand-dark/30"
+            : "w-11 h-11 rounded-md overflow-hidden border-2 shrink-0 transition border-transparent opacity-75 hover:opacity-100";
+        });
+      }
     };
 
-    window.syncImageUrlPreview = function() {
+    function renderFormImages() {
+      const grid = document.getElementById("p-images-grid");
+      const countEl = document.getElementById("p-image-count");
+      const hintEl = document.getElementById("p-images-hint");
+      if (countEl) countEl.textContent = `${formImages.length}/${MAX_PRODUCT_IMAGES}`;
+      if (!grid) return;
+
+      if (!formImages.length) {
+        grid.innerHTML = "";
+        if (hintEl) hintEl.classList.remove("hidden");
+        return;
+      }
+      if (hintEl) hintEl.classList.add("hidden");
+
+      grid.innerHTML = formImages.map((item, idx) => `
+        <div class="relative aspect-square rounded-lg overflow-hidden border-2 ${idx === 0 ? "border-brand-dark ring-1 ring-brand-dark/30" : "border-slate-200"} bg-slate-100 group">
+          <img src="${escapeHtml(item.src)}" alt="Foto ${idx + 1}" class="w-full h-full object-cover" />
+          ${idx === 0
+            ? `<span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-brand-dark/90 text-white text-[9px] font-bold">Utama</span>`
+            : `<button type="button" onclick="setMainProductImage(${idx})" class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-black/60 hover:bg-brand-dark text-white text-[9px] font-bold" title="Jadikan Gambar Utama">Utama</button>`
+          }
+          <button type="button" onclick="removeFormImage(${idx})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600/90 hover:bg-red-700 text-white text-[10px] flex items-center justify-center" title="Hapus gambar ini">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      `).join("");
+    }
+
+    window.handleProductImagesSelected = function(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      const remaining = MAX_PRODUCT_IMAGES - formImages.length;
+      if (remaining <= 0) {
+        showToast(`Maksimal ${MAX_PRODUCT_IMAGES} gambar per produk.`);
+        event.target.value = "";
+        return;
+      }
+      const toAdd = files.slice(0, remaining);
+      if (files.length > remaining) {
+        showToast(`Hanya ${remaining} gambar pertama yang ditambahkan (maks. ${MAX_PRODUCT_IMAGES}).`);
+      }
+
+      toAdd.forEach((file) => {
+        if (file.size > 5 * 1024 * 1024) {
+          showToast(`Lewati ${file.name}: ukuran maksimal 5MB.`);
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (formImages.length < MAX_PRODUCT_IMAGES) {
+            formImages.push({ type: "file", src: reader.result, file });
+            renderFormImages();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+      event.target.value = "";
+    };
+
+    window.addProductImageUrl = function() {
+      const input = document.getElementById("p-image-url-input");
+      const val = (input?.value || "").trim();
+      if (!val) return showToast("Isi URL atau nama file gambar dulu.");
+      if (formImages.length >= MAX_PRODUCT_IMAGES) {
+        return showToast(`Maksimal ${MAX_PRODUCT_IMAGES} gambar per produk.`);
+      }
+      formImages.push({ type: "url", src: val });
+      input.value = "";
+      renderFormImages();
+    };
+
+    window.setMainProductImage = function(idx) {
+      if (idx <= 0 || idx >= formImages.length) return;
+      const [picked] = formImages.splice(idx, 1);
+      formImages.unshift(picked);
+      renderFormImages();
+    };
+
+    window.removeFormImage = function(idx) {
+      if (idx < 0 || idx >= formImages.length) return;
+      formImages.splice(idx, 1);
+      renderFormImages();
+    };
+
+    window.clearAllProductImages = function() {
+      formImages = [];
       const fileInput = document.getElementById("p-image-file");
-      if (fileInput && fileInput.files && fileInput.files.length > 0) return;
-      const val = document.getElementById("p-image").value.trim();
-      setImagePreview(val);
+      if (fileInput) fileInput.value = "";
+      const urlInput = document.getElementById("p-image-url-input");
+      if (urlInput) urlInput.value = "";
+      document.getElementById("p-image").value = "";
+      renderFormImages();
+      showToast("Semua gambar dikosongkan. Klik Simpan Perubahan untuk menerapkan.");
     };
 
     function setUploadProgress(visible, percent = 0, status = "Mengupload gambar...") {
@@ -871,16 +1000,16 @@
       if (st) st.textContent = status;
     }
 
-    async function uploadProductImageToStorage(file) {
+    async function uploadProductImageToStorage(file, label = "") {
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      const storageRef = ref(storage, `products/${Date.now()}_${safeName}`);
+      const storageRef = ref(storage, `products/${Date.now()}_${Math.random().toString(36).slice(2, 6)}_${safeName}`);
       return await new Promise((resolve, reject) => {
         const task = uploadBytesResumable(storageRef, file);
         task.on(
           "state_changed",
           (snap) => {
             const pct = Math.round((snap.bytesTransferred / snap.totalBytes) * 100);
-            setUploadProgress(true, pct, "Mengupload ke Firebase Storage...");
+            setUploadProgress(true, pct, label || "Mengupload ke Firebase Storage...");
           },
           (err) => reject(err),
           async () => {
@@ -899,14 +1028,17 @@
       document.getElementById("p-image").value = "";
       const fileInput = document.getElementById("p-image-file");
       if (fileInput) fileInput.value = "";
-      setImagePreview("");
+      const urlInput = document.getElementById("p-image-url-input");
+      if (urlInput) urlInput.value = "";
+      formImages = [];
+      renderFormImages();
       setUploadProgress(false, 0);
       document.getElementById("p-desc").value = "";
       document.getElementById("p-submit-btn").innerHTML = `<i class="fa-solid fa-plus mr-1"></i> Tambah Produk`;
       document.getElementById("p-cancel-btn").classList.add("hidden");
     };
 
-    window.editProduct = function(id) {
+    window.editProductForm = function(id) {
       const p = products.find((x) => x.id === id);
       if (!p) return;
       document.getElementById("p-edit-id").value = p.id;
@@ -917,7 +1049,10 @@
       document.getElementById("p-image").value = p.imageUrl || "";
       const fileInput = document.getElementById("p-image-file");
       if (fileInput) fileInput.value = "";
-      setImagePreview(p.imageUrl || "");
+      const urlInput = document.getElementById("p-image-url-input");
+      if (urlInput) urlInput.value = "";
+      formImages = getProductGallery(p).map(src => ({ type: "url", src }));
+      renderFormImages();
       setUploadProgress(false, 0);
       document.getElementById("p-desc").value = p.desc || "";
       document.getElementById("p-submit-btn").innerHTML = `<i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Perubahan`;
@@ -928,39 +1063,44 @@
       e.preventDefault();
       if (!currentUser) return showToast("Harus login admin.");
       const submitBtn = document.getElementById("p-submit-btn");
-      const fileInput = document.getElementById("p-image-file");
-      const file = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
-
-      let imageUrl = document.getElementById("p-image").value.trim();
       const editId = document.getElementById("p-edit-id").value;
 
       if (submitBtn) submitBtn.disabled = true;
       try {
-        if (file) {
-          if (file.size > 5 * 1024 * 1024) {
-            showToast("Ukuran gambar maksimal 5MB.");
-            return;
+        const finalUrls = [];
+        const filesToUpload = formImages.filter(it => it.type === "file" && it.file);
+        let uploadedCount = 0;
+
+        for (const item of formImages) {
+          if (item.type === "file" && item.file) {
+            uploadedCount += 1;
+            const url = await uploadProductImageToStorage(
+              item.file,
+              `Mengupload gambar ${uploadedCount}/${filesToUpload.length}...`
+            );
+            finalUrls.push(url);
+          } else if (item.src && item.src.trim()) {
+            finalUrls.push(item.src.trim());
           }
-          imageUrl = await uploadProductImageToStorage(file);
-          document.getElementById("p-image").value = imageUrl;
-          setImagePreview(imageUrl);
         }
 
+        const limitedUrls = finalUrls.slice(0, MAX_PRODUCT_IMAGES);
         const payload = {
           name: document.getElementById("p-name").value.trim(),
           category: document.getElementById("p-cat").value,
           price: Number(document.getElementById("p-price").value),
           stock: Number(document.getElementById("p-stock").value),
-          imageUrl,
+          imageUrl: limitedUrls[0] || "",
+          images: limitedUrls,
           desc: document.getElementById("p-desc").value.trim()
         };
 
         if (editId && !editId.startsWith("default-")) {
           await updateDoc(doc(db, "products", editId), payload);
-          showToast("Produk diperbarui.");
+          showToast("Produk & galeri gambar diperbarui.");
         } else {
           await addDoc(collection(db, "products"), { ...payload, createdAt: serverTimestamp() });
-          showToast("Produk ditambahkan ke Firestore.");
+          showToast("Produk & galeri gambar ditambahkan ke Firestore.");
         }
         resetProductForm();
       } catch (err) {
@@ -1033,12 +1173,17 @@
 
       try {
         // Hapus file gambar dari Firebase Storage jika berasal dari bucket firebasestorage
-        if (p && p.imageUrl && p.imageUrl.includes("firebasestorage.googleapis.com")) {
-          try {
-            const imgRef = ref(storage, p.imageUrl);
-            await deleteObject(imgRef);
-          } catch (storageErr) {
-            console.warn("Gambar tidak ditemukan/gagal dihapus dari Storage:", storageErr);
+        if (p) {
+          const allUrls = getProductGallery(p);
+          for (const url of allUrls) {
+            if (url && url.includes("firebasestorage.googleapis.com")) {
+              try {
+                const imgRef = ref(storage, url);
+                await deleteObject(imgRef);
+              } catch (storageErr) {
+                console.warn("Gambar tidak ditemukan/gagal dihapus dari Storage:", storageErr);
+              }
+            }
           }
         }
         await deleteDoc(doc(db, "products", id));
