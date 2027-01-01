@@ -272,7 +272,16 @@
       </div>
 
       <!-- Grid Produk -->
-      <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+    </div>
+
+    <!-- ==================== VIEW: PRODUCT DETAIL ==================== -->
+    <div id="view-product" class="hidden fade-in max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <button type="button" onclick="navigateTo('catalog')" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-dark hover:text-brand-gold mb-6 transition">
+        <i class="fa-solid fa-arrow-left"></i> Kembali ke Katalog Produk
+      </button>
+
+      <div id="product-detail-content" class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden grid lg:grid-cols-12"></div>
     </div>
   </main>
 
@@ -553,8 +562,11 @@
     window.navigateTo = function(view, sectionId = null) {
       document.getElementById("view-home").classList.toggle("hidden", view !== "home");
       document.getElementById("view-catalog").classList.toggle("hidden", view !== "catalog");
+      document.getElementById("view-product").classList.toggle("hidden", view !== "product");
       if (view === "catalog") {
         renderProducts();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (view === "product") {
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (sectionId) {
         setTimeout(() => {
@@ -603,55 +615,138 @@
         return;
       }
       grid.innerHTML = filtered.map(p => {
-        const outOfStock = Number(p.stock || 0) <= 0;
-        const badgeClass = p.category === "Alat Kesehatan"
-          ? "bg-emerald-100 text-brand-dark"
-          : "bg-amber-100 text-amber-800";
+        const gallery = getProductGallery(p);
+        const mainSrc = gallery[0] || "14891.png";
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
-            ${(() => {
-              const gallery = getProductGallery(p);
-              if (!gallery.length) return "";
-              const mainSrc = gallery[0];
-              const thumbs = gallery.length > 1
-                ? `<div class="flex gap-1.5 p-2 bg-slate-50 border-t border-slate-100 overflow-x-auto">
-                    ${gallery.map((src, idx) => `
-                      <button type="button" onclick="selectCardImage('${p.id}', ${idx}, this)" class="w-11 h-11 rounded-md overflow-hidden border-2 shrink-0 transition ${idx === 0 ? "border-brand-dark ring-1 ring-brand-dark/30" : "border-transparent opacity-75 hover:opacity-100"}" aria-label="Gambar ${idx + 1}">
-                        <img src="${escapeHtml(src)}" alt="${escapeHtml(p.name)} ${idx + 1}" class="w-full h-full object-cover" />
-                      </button>
-                    `).join("")}
-                  </div>`
-                : "";
-              return `<div class="bg-slate-100">
-                <img id="card-main-img-${p.id}" src="${escapeHtml(mainSrc)}" alt="${escapeHtml(p.name)}" class="h-48 w-full object-cover bg-slate-100 transition-opacity duration-200" />
-                ${thumbs}
-              </div>`;
-            })()}
-            <div class="p-5 flex-1 flex flex-col">
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${badgeClass}">${escapeHtml(p.category)}</span>
-                  <span class="px-2 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">${Number(p.sold || 0)} terjual</span>
-                </div>
-                <span class="text-xs font-semibold shrink-0 ${outOfStock ? "text-red-600" : "text-slate-500"}">${outOfStock ? "Stok Habis" : "Stok: " + Number(p.stock)}</span>
-              </div>
-              <h3 class="font-bold text-lg text-slate-800">${escapeHtml(p.name)}</h3>
-              <div class="mt-2 flex-1">
-                <button type="button" onclick="toggleProductDesc('${p.id}')" class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-brand-dark hover:text-brand-gold transition">
-                  <span>DESKRIPSI PRODUK</span>
-                  <i id="desc-icon-${p.id}" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
-                </button>
-                <div id="desc-box-${p.id}" class="hidden mt-2 p-3 rounded-lg bg-slate-50 border border-slate-200 text-sm text-slate-600 whitespace-pre-line leading-relaxed">${escapeHtml(p.desc || "Belum ada deskripsi produk.")}</div>
-              </div>
-              <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
-                <div class="font-extrabold text-brand-dark text-lg">${formatRupiah(p.price)}</div>
-                <button type="button" ${outOfStock ? "disabled" : ""} onclick="addToCart('${p.id}')" class="px-4 py-2 rounded-lg text-xs font-bold transition ${outOfStock ? "bg-slate-200 text-slate-400 cursor-not-allowed" : "bg-brand-dark text-white hover:bg-brand-green"}">
-                  <i class="fa-solid fa-plus mr-1"></i> ${outOfStock ? "Habis" : "Tambah"}
-                </button>
-              </div>
+          <button type="button" onclick="openProductDetail('${p.id}')" class="group text-left bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md hover:border-brand-dark/40 transition overflow-hidden flex flex-col">
+            <div class="aspect-square w-full bg-slate-100 overflow-hidden">
+              <img src="${escapeHtml(mainSrc)}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
             </div>
-          </div>`;
+            <div class="p-3.5 sm:p-4 flex-1 flex items-center">
+              <h3 class="font-bold text-sm sm:text-base text-slate-800 group-hover:text-brand-dark transition line-clamp-2">${escapeHtml(p.name)}</h3>
+            </div>
+          </button>`;
       }).join("");
+    };
+
+    let activeDetailProductId = null;
+    let activeDetailQty = 1;
+
+    window.openProductDetail = function(productId) {
+      const p = products.find(x => x.id === productId);
+      if (!p) return;
+      activeDetailProductId = p.id;
+      activeDetailQty = 1;
+      renderProductDetail(p, 0);
+      navigateTo("product");
+    };
+
+    function renderProductDetail(p, selectedImgIdx = 0) {
+      const container = document.getElementById("product-detail-content");
+      if (!container || !p) return;
+      const gallery = getProductGallery(p);
+      const safeIdx = Math.min(Math.max(0, selectedImgIdx), Math.max(0, gallery.length - 1));
+      const mainSrc = gallery[safeIdx] || "14891.png";
+      const outOfStock = Number(p.stock || 0) <= 0;
+      const badgeClass = p.category === "Alat Kesehatan"
+        ? "bg-emerald-100 text-brand-dark"
+        : "bg-amber-100 text-amber-800";
+
+      const thumbsHtml = gallery.length > 0
+        ? `<div class="flex gap-2 mt-3 overflow-x-auto pb-1">
+            ${gallery.map((src, idx) => `
+              <button type="button" onclick="selectDetailImage(${idx})" class="w-16 h-16 rounded-xl overflow-hidden border-2 shrink-0 transition ${idx === safeIdx ? "border-brand-dark ring-2 ring-brand-dark/20" : "border-slate-200 opacity-75 hover:opacity-100"}" aria-label="Gambar ${idx + 1}">
+                <img src="${escapeHtml(src)}" alt="${escapeHtml(p.name)} ${idx + 1}" class="w-full h-full object-cover" />
+              </button>
+            `).join("")}
+          </div>`
+        : "";
+
+      container.innerHTML = `
+        <div class="lg:col-span-6 p-5 sm:p-6 bg-slate-50 border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col justify-center">
+          <div class="aspect-square w-full rounded-2xl overflow-hidden bg-white border border-slate-200">
+            <img id="detail-main-img" src="${escapeHtml(mainSrc)}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" />
+          </div>
+          ${thumbsHtml}
+        </div>
+        <div class="lg:col-span-6 p-5 sm:p-8 flex flex-col space-y-5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold ${badgeClass}">${escapeHtml(p.category)}</span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${Number(p.sold || 0)} terjual</span>
+            <span class="text-xs font-semibold ${outOfStock ? "text-red-600" : "text-slate-500"}">${outOfStock ? "Stok Habis" : "Stok: " + Number(p.stock)}</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">${escapeHtml(p.name)}</h1>
+
+          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+            <div class="text-3xl font-extrabold text-brand-dark">${formatRupiah(p.price)}</div>
+          </div>
+
+          <div class="border-t border-b border-slate-200 py-4">
+            <button type="button" onclick="toggleDetailDesc()" class="w-full flex items-center justify-between text-left text-sm font-extrabold tracking-wide text-brand-dark hover:text-brand-gold transition">
+              <span>DESKRIPSI PRODUK</span>
+              <i id="detail-desc-icon" class="fa-solid fa-chevron-down transition-transform duration-200"></i>
+            </button>
+            <div id="detail-desc-box" class="hidden mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(p.desc || "Belum ada deskripsi produk.")}</div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-semibold text-slate-600">Kuantitas</span>
+            <div class="inline-flex items-center rounded-xl border border-slate-300 bg-white overflow-hidden">
+              <button type="button" onclick="changeDetailQty(-1)" class="w-10 h-10 font-bold text-slate-700 hover:bg-slate-100">-</button>
+              <span id="detail-qty-val" class="w-11 text-center font-bold text-sm">${activeDetailQty}</span>
+              <button type="button" onclick="changeDetailQty(1)" class="w-10 h-10 font-bold text-slate-700 hover:bg-slate-100">+</button>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row gap-3 mt-auto">
+            <button type="button" ${outOfStock ? "disabled" : ""} onclick="addDetailToCart(false)" class="flex-1 py-3.5 px-5 rounded-xl border-2 border-brand-dark text-brand-dark font-bold hover:bg-emerald-50 transition disabled:opacity-50 disabled:cursor-not-allowed">
+              <i class="fa-solid fa-cart-plus mr-2"></i> Masukkan Keranjang
+            </button>
+            <button type="button" ${outOfStock ? "disabled" : ""} onclick="addDetailToCart(true)" class="flex-1 py-3.5 px-5 rounded-xl gold-gradient text-white font-bold shadow hover:brightness-110 transition disabled:opacity-50 disabled:cursor-not-allowed">
+              Beli Sekarang
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    window.selectDetailImage = function(idx) {
+      const p = products.find(x => x.id === activeDetailProductId);
+      if (!p) return;
+      renderProductDetail(p, idx);
+    };
+
+    window.toggleDetailDesc = function() {
+      const box = document.getElementById("detail-desc-box");
+      const icon = document.getElementById("detail-desc-icon");
+      if (!box) return;
+      const isHidden = box.classList.contains("hidden");
+      box.classList.toggle("hidden", !isHidden);
+      if (icon) icon.classList.toggle("rotate-180", isHidden);
+    };
+
+    window.changeDetailQty = function(delta) {
+      const p = products.find(x => x.id === activeDetailProductId);
+      if (!p) return;
+      const maxStock = Math.max(1, Number(p.stock || 1));
+      activeDetailQty = Math.min(maxStock, Math.max(1, activeDetailQty + delta));
+      const el = document.getElementById("detail-qty-val");
+      if (el) el.textContent = String(activeDetailQty);
+    };
+
+    window.addDetailToCart = function(openDrawer) {
+      const p = products.find(x => x.id === activeDetailProductId);
+      if (!p || Number(p.stock || 0) <= 0) return showToast("Stok produk habis.");
+      const existing = cart.find(x => x.id === p.id);
+      const nextQty = (existing?.qty || 0) + activeDetailQty;
+      if (nextQty > Number(p.stock)) return showToast("Melebihi stok tersedia.");
+      if (existing) existing.qty = nextQty;
+      else cart.push({ id: p.id, name: p.name, price: Number(p.price), qty: activeDetailQty });
+      saveCart();
+      updateCartUI();
+      showToast("Ditambahkan ke keranjang");
+      if (openDrawer) toggleCart(true);
     };
 
     window.addToCart = function(id) {
