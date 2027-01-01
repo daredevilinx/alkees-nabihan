@@ -344,8 +344,8 @@
             <p class="text-xs text-slate-500 mt-1">Khusus admin. Pembeli tidak perlu daftar atau login.</p>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Email Admin</label>
-            <input id="admin-email" type="email" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white" placeholder="nabihannuh@gmail.com" />
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama / Username Admin</label>
+            <input id="admin-email" type="text" required autocomplete="username" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white" placeholder="joeemerald-79" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
@@ -900,15 +900,20 @@
       modal.classList.remove("flex");
     };
 
+    const ADMIN_USERNAME_MAP = {
+      "joeemerald-79": "nabihannuh@gmail.com"
+    };
+
     window.loginAdmin = async function(e) {
       e.preventDefault();
-      const email = document.getElementById("admin-email").value.trim();
+      const rawInput = document.getElementById("admin-email").value.trim();
+      const email = ADMIN_USERNAME_MAP[rawInput.toLowerCase()] || rawInput;
       const pass = document.getElementById("admin-password").value;
       try {
         await signInWithEmailAndPassword(auth, email, pass);
         showToast("Berhasil login admin.");
       } catch (err) {
-        showToast("Login gagal: periksa email/password admin.");
+        showToast("Login gagal: periksa nama/password admin.");
       }
     };
 
@@ -922,7 +927,7 @@
       document.getElementById("admin-login-box").classList.toggle("hidden", loggedIn);
       document.getElementById("admin-dashboard").classList.toggle("hidden", !loggedIn);
       document.getElementById("btn-logout").classList.toggle("hidden", !loggedIn);
-      document.getElementById("admin-user-email").textContent = loggedIn ? currentUser.email : "Belum login";
+      document.getElementById("admin-user-email").textContent = loggedIn ? (currentUser.email === "nabihannuh@gmail.com" ? "joeemerald-79" : currentUser.email) : "Belum login";
       const adminNavLabel = document.getElementById("admin-nav-label"); if (adminNavLabel) adminNavLabel.textContent = loggedIn ? "Admin Aktif" : "Panel Admin";
       if (loggedIn) {
         renderAdminProducts();
