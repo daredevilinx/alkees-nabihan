@@ -420,7 +420,7 @@
               </div>
               <div class="sm:col-span-2 space-y-1">
                 <label for="p-desc" class="block text-[11px] font-medium text-slate-400">Deskripsi Produk</label>
-                <input id="p-desc" required placeholder="Deskripsi singkat produk" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white" />
+                <textarea id="p-desc" rows="4" required placeholder="Tulis deskripsi lengkap produk (tekan Enter untuk baris baru)..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white resize-y"></textarea>
               </div>
               <div class="sm:col-span-2 flex flex-wrap gap-2">
                 <button type="submit" id="p-submit-btn" class="flex-1 py-2.5 rounded-lg bg-brand-dark text-white font-semibold text-sm hover:bg-brand-green transition">
@@ -636,7 +636,13 @@
                 <span class="text-xs font-semibold shrink-0 ${outOfStock ? "text-red-600" : "text-slate-500"}">${outOfStock ? "Stok Habis" : "Stok: " + Number(p.stock)}</span>
               </div>
               <h3 class="font-bold text-lg text-slate-800">${escapeHtml(p.name)}</h3>
-              <p class="text-sm text-slate-500 mt-1.5 flex-1">${escapeHtml(p.desc)}</p>
+              <div class="mt-2 flex-1">
+                <button type="button" onclick="toggleProductDesc('${p.id}')" class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-brand-dark hover:text-brand-gold transition">
+                  <span>DESKRIPSI PRODUK</span>
+                  <i id="desc-icon-${p.id}" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
+                </button>
+                <div id="desc-box-${p.id}" class="hidden mt-2 p-3 rounded-lg bg-slate-50 border border-slate-200 text-sm text-slate-600 whitespace-pre-line leading-relaxed">${escapeHtml(p.desc || "Belum ada deskripsi produk.")}</div>
+              </div>
               <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
                 <div class="font-extrabold text-brand-dark text-lg">${formatRupiah(p.price)}</div>
                 <button type="button" ${outOfStock ? "disabled" : ""} onclick="addToCart('${p.id}')" class="px-4 py-2 rounded-lg text-xs font-bold transition ${outOfStock ? "bg-slate-200 text-slate-400 cursor-not-allowed" : "bg-brand-dark text-white hover:bg-brand-green"}">
@@ -875,6 +881,15 @@
       }
       return list.slice(0, MAX_PRODUCT_IMAGES);
     }
+
+    window.toggleProductDesc = function(productId) {
+      const box = document.getElementById(`desc-box-${productId}`);
+      const icon = document.getElementById(`desc-icon-${productId}`);
+      if (!box) return;
+      const isHidden = box.classList.contains("hidden");
+      box.classList.toggle("hidden", !isHidden);
+      if (icon) icon.classList.toggle("rotate-180", isHidden);
+    };
 
     window.selectCardImage = function(productId, idx, btnEl) {
       const p = products.find(x => x.id === productId);
