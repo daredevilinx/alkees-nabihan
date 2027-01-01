@@ -83,10 +83,6 @@
       </nav>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/15 text-white border border-white/30 hover:bg-white/25 backdrop-blur-sm shadow-sm transition">
-          <i class="fa-solid fa-shield-halved text-amber-200"></i>
-          <span class="hidden sm:inline" id="admin-nav-label">Panel Admin</span>
-        </button>
         <button type="button" onclick="toggleCart(true)" class="relative inline-flex items-center justify-center w-11 h-11 rounded-lg bg-white text-brand-dark hover:bg-amber-50 transition shadow-sm" aria-label="Keranjang Belanja">
           <i class="fa-solid fa-cart-shopping"></i>
           <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-brand-dark text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center border border-white shadow">0</span>
@@ -746,7 +742,7 @@
       document.getElementById("admin-dashboard").classList.toggle("hidden", !loggedIn);
       document.getElementById("btn-logout").classList.toggle("hidden", !loggedIn);
       document.getElementById("admin-user-email").textContent = loggedIn ? currentUser.email : "Belum login";
-      document.getElementById("admin-nav-label").textContent = loggedIn ? "Admin Aktif" : "Panel Admin";
+      const adminNavLabel = document.getElementById("admin-nav-label"); if (adminNavLabel) adminNavLabel.textContent = loggedIn ? "Admin Aktif" : "Panel Admin";
       if (loggedIn) {
         renderAdminProducts();
         renderAdminOrders();
@@ -941,6 +937,15 @@
           <button type="button" onclick="deleteMessage('${m.id}')" class="px-2.5 py-1 rounded bg-red-50 text-red-600 text-xs font-bold shrink-0">Hapus</button>
         </div>`).join("");
     }
+
+    // Buka panel admin otomatis jika membuka alkees-nabihan.com/#admin
+    function checkAdminHash() {
+      if (window.location.hash === "#admin") {
+        openAdminModal();
+      }
+    }
+    window.addEventListener("hashchange", checkAdminHash);
+    checkAdminHash();
 
     updateCartUI();
     renderProducts();
